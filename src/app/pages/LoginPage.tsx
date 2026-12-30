@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router";
 import { Mail, Phone, ArrowRight } from "lucide-react";
-import { supabase } from "../../lib/supabase";
+import { authApi } from "../../lib/api";
 import { useLanguage } from "../contexts/LanguageContext";
 
 export function LoginPage() {
@@ -40,7 +40,7 @@ export function LoginPage() {
 
     setIsLoading(true);
 
-    const { error } = await supabase.auth.signInWithPassword({
+    const { error } = await authApi.signInWithPassword({
       email: formData.email,
       password: formData.phone, // Using phone as a temporary password for this demo
     });
@@ -48,7 +48,7 @@ export function LoginPage() {
     setIsLoading(false);
 
     if (error) {
-      setErrors({ submit: error.message });
+      setErrors({ submit: error });
       return;
     }
 

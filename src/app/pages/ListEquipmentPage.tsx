@@ -95,6 +95,8 @@ export function ListEquipmentPage() {
         brand: "User Listed",
         model_number: t('listEquipment.na'),
         type: formData.description.slice(0, 30) || "Farmer listed equipment",
+        description: formData.description || undefined,
+        location: formData.location || undefined,
         chc_id: parseInt(formData.chc),
         ownerName,
         ownerEmail,
@@ -103,14 +105,11 @@ export function ListEquipmentPage() {
 
       if (error) {
         console.error("Backend save failure:", error);
-        // Fallback to localStorage is already handled inside saveUserEquipment for reliability
-        console.log("Listing successfully processed (local fallback insured).");
-      } else {
-        console.log("Equipment saved successfully to backend.");
+        setSubmitError(error);
+        return;
       }
 
-      // Success! Redirect
-      console.log("Redirecting to Discovery page...");
+      console.log("Equipment saved successfully to backend.");
       navigate("/discover");
       
     } catch (err: any) {

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { supabase } from "../../lib/supabase";
+import { authApi } from "../../lib/api";
 import { Link } from "react-router";
 import { User, Phone, MapPin, Building2, Star, Package, Clock, CheckCircle, XCircle, ArrowRight, Tractor } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
@@ -67,11 +67,11 @@ export function ProfilePage() {
   }, [userEmail, userMeta.name, userMeta.full_name, userMeta.phone, userMeta.address]);
 
   const handleSaveProfile = async () => {
-    const { error } = await supabase.auth.updateUser({
+    const { error } = await authApi.updateUser({
       data: {
         name: editForm.name,
         phone: editForm.phone,
-        address: editForm.address
+        village: editForm.address
       }
     });
     if (!error) setIsEditing(false);

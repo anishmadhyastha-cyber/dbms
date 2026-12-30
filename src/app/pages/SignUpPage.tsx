@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { Mail, Phone, MapPin, User, ArrowRight, Loader2 } from "lucide-react";
 import { selectCHC } from "../utils/auth";
-import { supabase } from "../../lib/supabase";
+import { authApi } from "../../lib/api";
 import { useLanguage } from "../contexts/LanguageContext";
 
 const CHC_LOCATIONS = [
@@ -74,20 +74,21 @@ export function SignUpPage() {
       setIsLoading(true);
       setErrors({});
 
-      const { data, error } = await supabase.auth.signUp({
+      const { error } = await authApi.signUp({
         email: formData.email,
         password: formData.phone, // Using phone as a temporary password for simplicity in this demo, real world should have a password field
         options: {
           data: {
             name: formData.name,
             phone: formData.phone,
-            address: formData.address,
+            village: formData.address,
+            chc_location: formData.location,
           }
         }
       });
 
       if (error) {
-        setErrors({ submit: error.message });
+        setErrors({ submit: error });
         setIsLoading(false);
         return;
       }
