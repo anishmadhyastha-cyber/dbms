@@ -60,23 +60,25 @@ export function DiscoveryPage() {
     <div className="min-h-screen pt-16">
       {/* CHC Selection Header */}
       {selectedLocation && (
-        <div className="bg-primary/10 border-b border-primary/20 sticky top-16 z-40">
-          <div className="max-w-7xl mx-auto px-4 py-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <MapPin className="w-5 h-5 text-primary" />
-                <div>
-                  <p className="text-sm text-muted-foreground">{t('discovery.selectedChc')}</p>
-                  <p className="text-lg font-semibold text-foreground">{t('discovery.chcCenter')}{selectedLocation}</p>
+        <div className="bg-background border-b border-primary/20 sticky top-16 z-40">
+          <div className="bg-primary/10">
+            <div className="max-w-7xl mx-auto px-4 py-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <MapPin className="w-5 h-5 text-primary" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">{t('discovery.selectedChc')}</p>
+                    <p className="text-lg font-semibold text-foreground">{t('discovery.chcCenter')}{selectedLocation}</p>
+                  </div>
                 </div>
+                <button
+                  onClick={handleChangeLocation}
+                  className="flex items-center gap-2 px-4 py-2 bg-primary/10 hover:bg-primary/20 rounded-lg transition-colors text-primary font-medium text-sm"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  {t('discovery.changeCenter')}
+                </button>
               </div>
-              <button
-                onClick={handleChangeLocation}
-                className="flex items-center gap-2 px-4 py-2 bg-primary/10 hover:bg-primary/20 rounded-lg transition-colors text-primary font-medium text-sm"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                {t('discovery.changeCenter')}
-              </button>
             </div>
           </div>
         </div>

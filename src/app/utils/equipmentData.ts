@@ -310,8 +310,16 @@ export async function getAllEquipment(chcId?: number): Promise<Equipment[]> {
     ? EQUIPMENT_LIST.filter(e => e.chc_id === chcId)
     : EQUIPMENT_LIST;
 
-  // Newest user listings first, then hardcoded
-  return [...uniqueDynamic, ...hardcoded];
+  // Prefer MariaDB/local listings; skip hardcoded duplicates with the same name & CHC
+  const seenKeys = new Set(
+    uniqueDynamic.map(item => `${item.chc_id}:${item.name.trim().toLowerCase()}`)
+  );
+  const filteredHardcoded = hardcoded.filter(
+    item => !seenKeys.has(`${item.chc_id}:${item.name.trim().toLowerCase()}`)
+  );
+
+  // Newest user listings first, then non-duplicate hardcoded
+  return [...uniqueDynamic, ...filteredHardcoded];
 }
 
 /** Get a single equipment item by ID */

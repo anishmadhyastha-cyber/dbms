@@ -28,14 +28,30 @@ const RENTAL_SELECT = `
   JOIN users own_u ON own_u.user_id = e.owner_id
 `;
 
+function toSqlDate(value) {
+  if (!value) return new Date().toISOString().slice(0, 10);
+  const str = String(value).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+  const parsed = new Date(str);
+  if (Number.isNaN(parsed.getTime())) return null;
+  const y = parsed.getFullYear();
+  const m = String(parsed.getMonth() + 1).padStart(2, "0");
+  const d = String(parsed.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 // POST /api/rentals
 router.post("/", requireAuth, async (req, res, next) => {
   try {
     const b = req.body || {};
     const equipmentId = Number(b.equipment_id);
-    const startDate = String(b.start_date || b.booking_date || new Date().toISOString().slice(0, 10));
-    const endDate = String(b.end_date || startDate);
+    const startDate = toSqlDate(b.start_date || b.booking_date);
+    const endDate = toSqlDate(b.end_date || startDate);
     const duration = Math.max(1, Number(b.rental_duration ?? b.hours ?? 1));
+
+    if (!startDate || !endDate) {
+      return res.status(400).json({ error: "Invalid start_date or end_date" });
+    }
 
     if (!equipmentId) {
       return res.status(400).json({ error: "equipment_id is required" });

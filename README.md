@@ -202,3 +202,24 @@ All seeded demo accounts use the password: **`Password@123`**
 | Equipment Owner | `anjali@dalasanuru.in` |
 | Farmer | `kiran@farmer.in` |
 | Farmer | `deepa@farmer.in` |
+
+---
+
+## Viewing Database Tables (DBMS Demo)
+
+Connect to MariaDB using the app user from `backend/.env`:
+```cmd
+"C:\Program Files\MariaDB 13.1\bin\mariadb.exe" -h 127.0.0.1 -u hasiru_app -p hasiru_db
+```
+
+Once connected, run the formatted view script to display all 6 tables cleanly plus a combined `JOIN` view:
+```sql
+SOURCE C:/BFB/Hasiru/database/view_tables.sql;
+```
+
+Or run individual commands:
+```sql
+SHOW TABLES;
+DESCRIBE equipment;
+SELECT * FROM equipment ORDER BY created_at DESC LIMIT 5\G
+```

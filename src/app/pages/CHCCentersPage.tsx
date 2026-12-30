@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { MapPin, Users, Clock, Phone, ArrowRight, Loader2, ExternalLink } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
-import { CHC_CENTERS } from "../utils/auth";
+import { CHC_CENTERS, selectCHC, type CHCCenter } from "../utils/auth";
 import { useLanguage } from "../contexts/LanguageContext";
 
 export function CHCCentersPage() {
@@ -15,8 +15,9 @@ export function CHCCentersPage() {
     // Supabase fetch removed - using hardcoded centers
   }, []);
 
-  const handleSelectCHC = (location: string) => {
-    localStorage.setItem("userLocation", location);
+  const handleSelectCHC = (center: CHCCenter) => {
+    localStorage.setItem("userLocation", center.name);
+    selectCHC({ id: center.id, name: center.name });
     navigate("/discover");
   };
 
@@ -72,17 +73,6 @@ export function CHCCentersPage() {
                           <p className="font-semibold text-foreground">{center.address}</p>
                           <div className="flex items-center gap-2 mt-1">
                             <span className="text-xs text-muted-foreground">{center.distance}</span>
-                            {center.map_link && (
-                              <a
-                                href={center.map_link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-xs text-primary hover:underline flex items-center gap-1"
-                              >
-                                <ExternalLink className="w-3 h-3" />
-                                {t('chccenters.viewMap')}
-                              </a>
-                            )}
                           </div>
                         </div>
                       </div>
@@ -107,7 +97,7 @@ export function CHCCentersPage() {
 
                   {/* Button */}
                   <button
-                    onClick={() => handleSelectCHC(center.name)}
+                    onClick={() => handleSelectCHC(center)}
                     className="w-full bg-primary text-primary-foreground py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 group/btn"
                   >
                     <span>{t('chccenters.selectCenter')}</span>
